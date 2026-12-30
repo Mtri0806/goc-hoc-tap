@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Góc Học Tập — Chia Sẻ Bài Tập &amp; Quizizz</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-soft: #f0f4ff;
+      --text: #182230;
+      --text-muted: #667085;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --warning-text: #92400e;
+      --border: #e4e7ec;
+      --shadow: 0 4px 20px rgba(16, 24, 40, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover:not(:disabled) { background: #f9fafb; border-color: #d0d5dd; }
+    .btn-admin {
+      background: var(--surface-soft);
+      color: var(--primary);
+      border-color: #c7d2fe;
+    }
+    .btn-admin:hover:not(:disabled) { background: #e0e7ff; }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .btn-danger:hover:not(:disabled) { background: #fee2e2; }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    /* Banner */
+    .notice-banner {
+      background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%);
+      color: #fff;
+      padding: 22px 24px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+    .notice-banner h2 { font-size: 1.2rem; margin-bottom: 4px; }
+    .notice-banner p { font-size: 0.93rem; opacity: 0.93; }
+    .count-pill {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    /* Alerts */
+    .alert {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    .alert.active { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .alert-warning {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning-text);
+    }
+    .alert-error {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+    }
+    .alert-success {
+      background: #ecfdf3;
+      border: 1px solid #abefc6;
+      color: #067647;
+      font-weight: 500;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.92rem;
+      outline: none;
+      font-family: inherit;
+    }
+    .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,0.12); }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .chip:hover { border-color: #c7d2fe; color: var(--primary); }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(16, 24, 40, 0.03);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .card.pinned {
+      border-color: #a5b4fc;
+      background: linear-gradient(180deg, #fafaff 0%, #ffffff 60%);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+    }
+    .badge-pin { background: #fef3c7; color: #b45309; }
+    .badge-type { background: #f2f4f7; color: #344054; }
+    .card-date { font-size: 0.78rem; color: var(--text-muted); }
+    .card-title { font-size: 1.05rem; font-weight: 700; color: var(--text); word-break: break-word; }
+    .card-desc { font-size: 0.89rem; color: var(--text-muted); flex: 1; white-space: pre-line; word-break: break-word; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #f2f4f7;
+    }
+    .card-footer .btn-primary { flex: 1; }
+    .admin-card-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Empty / Loading state */
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 24, 40, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 460px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(16, 24, 40, 0.2);
+      animation: pop 0.16s ease-out;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    @keyframes pop {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .modal-header h3 { font-size: 1.15rem; }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .error-text {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      display: none;
+      background: var(--danger-soft);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      background: #f9fafb;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #182230;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 600px) {
+      .notice-banner { flex-direction: column; align-items: flex-start; }
+      .header-inner { padding: 12px 14px; }
+      .brand { font-size: 1rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">Q</div>
+        <span id="siteTitle">Góc Học Tập</span>
+      </div>
+      <div class="header-actions">
+        <button id="addPostBtn" class="btn btn-primary btn-sm" style="display:none;">+ Đăng bài mới</button>
+        <button id="adminToggleBtn" class="btn btn-admin btn-sm">🔒 Đăng nhập Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="notice-banner">
+      <div>
+        <h2 id="bannerTitle">Tổng hợp bài tập &amp; link Quizizz</h2>
+        <p id="bannerSubtitle">Bấm vào nút &ldquo;Vào làm bài&rdquo; để bắt đầu ngay — không cần đăng nhập.</p>
+      </div>
+      <div id="postCountBadge" class="count-pill">0 bài đăng</div>
+    </section>
+
+    <div id="configAlert" class="alert alert-warning">
+      <span>
+        🚧 Đang hiển thị <strong>bài mẫu xem trước</strong> (chưa kết nối cơ sở dữ liệu <strong>Supabase</strong>).
+        Điền <code>SUPABASE_URL</code> và <code>SUPABASE_PUBLISHABLE_KEY</code> vào <code>config.js</code> để bật đăng bài thật (xem <code>README.md</code>).
+      </span>
+    </div>
+
+    <div id="errorAlert" class="alert alert-error"></div>
+
+    <div id="adminBar" class="alert alert-success">
+      <span id="adminStatusText">✅ Đang đăng nhập quyền Admin.</span>
+      <button id="addPostBtnBar" class="btn btn-primary btn-sm">+ Đăng bài mới</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Tìm theo tên bài, môn học hoặc mô tả..." />
+      </div>
+      <div class="filter-chips" id="filterChips"></div>
+    </div>
+
+    <div class="grid" id="postsGrid">
+      <div class="empty">Đang tải danh sách bài tập...</div>
+    </div>
+  </main>
+
+  <!-- Modal Đăng nhập Admin -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Đăng nhập quyền Admin</h3>
+        <button class="close-btn" data-close="loginModal" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminEmail">Email Admin</label>
+          <input type="email" id="adminEmail" placeholder="email-admin@gmail.com" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Mật khẩu</label>
+          <input type="password" id="adminPassword" placeholder="Nhập mật khẩu..." autocomplete="current-password" required />
+        </div>
+        <div class="error-text" id="loginError"></div>
+        <div class="hint">
+          Người xem bình thường <strong>không cần đăng nhập</strong>. Khu vực này chỉ dành cho chủ trang web đăng bài và quản lý nội dung.
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close="loginModal">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="loginSubmitBtn">Đăng nhập</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Thêm / Sửa bài -->
+  <div class="modal-backdrop" id="postModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="postModalTitle">Đăng bài mới</h3>
+        <button class="close-btn" data-close="postModal" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="postForm">
+        <input type="hidden" id="editId" />
+        <div class="form-group">
+          <label for="postTitle">Tiêu đề bài *</label>
+          <input type="text" id="postTitle" placeholder="VD: Ôn tập Toán 8 - Hằng đẳng thức" maxlength="200" required />
+        </div>
+        <div class="form-group">
+          <label for="postUrl">Đường dẫn (Quizizz / Kahoot / Drive / ...) *</label>
+          <input type="url" id="postUrl" placeholder="https://quizizz.com/..." required />
+        </div>
+        <div class="form-group">
+          <label for="postSubject">Môn học / Chủ đề</label>
+          <select id="postSubject"></select>
+        </div>
+        <div class="form-group">
+          <label for="postDesc">Ghi chú / Hạn nộp</label>
+          <textarea id="postDesc" rows="3" placeholder="VD: Hoàn thành trước tối Thứ 6 nhé!" maxlength="1000"></textarea>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="postPinned" />
+          Ghim bài này lên đầu trang
+        </label>
+        <div class="error-text" id="postError"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close="postModal">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="savePostBtn">Đăng bài</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script>
+    const cfg = window.APP_CONFIG || {};
+    const SITE_TITLE = cfg.SITE_TITLE || "Góc Học Tập";
+    const BANNER_TITLE = cfg.BANNER_TITLE || "Tổng hợp bài tập & link Quizizz";
+    const BANNER_SUBTITLE = cfg.BANNER_SUBTITLE || "Bấm vào nút \"Vào làm bài\" để bắt đầu ngay — không cần đăng nhập.";
+    const SUBJECT_LIST = Array.isArray(cfg.SUBJECTS) && cfg.SUBJECTS.length
+      ? cfg.SUBJECTS
+      : ["Toán", "Tiếng Anh", "Ngữ Văn", "Khoa Học", "Tin Học", "Khác"];
+    const FILTER_OPTIONS = ["Tất cả", ...SUBJECT_LIST];
+
+    const SUPABASE_URL = (cfg.SUPABASE_URL || "").trim();
+    const SUPABASE_KEY = (cfg.SUPABASE_PUBLISHABLE_KEY || cfg.SUPABASE_ANON_KEY || "").trim();
+    const isConfigured =
+      SUPABASE_URL.startsWith("https://") &&
+      !SUPABASE_URL.includes("YOUR_SUPABASE_URL") &&
+      SUPABASE_KEY.length > 20 &&
+      !SUPABASE_KEY.includes("YOUR_SUPABASE_PUBLISHABLE_KEY");
+
+    let db = null;
+    let currentUser = null;
+    let posts = [];
+    let activeSubject = "Tất cả";
+
+    // Gán nội dung cấu hình
+    document.title = `${SITE_TITLE} — Chia Sẻ Bài Tập & Quizizz`;
+    document.getElementById("siteTitle").textContent = SITE_TITLE;
+    document.getElementById("bannerTitle").textContent = BANNER_TITLE;
+    document.getElementById("bannerSubtitle").textContent = BANNER_SUBTITLE;
+
+    // Điền danh sách môn học vào form
+    const subjectSelect = document.getElementById("postSubject");
+    subjectSelect.innerHTML = SUBJECT_LIST
+      .map(sub => `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`)
+      .join("");
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(raw) {
+      try {
+        const parsed = new URL(String(raw || "").trim());
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+          return parsed.href;
+        }
+      } catch {}
+      return null;
+    }
+
+    function formatDate(isoStr) {
+      if (!isoStr) return "";
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return "";
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function detectPlatform(url) {
+      const u = (url || "").toLowerCase();
+      if (u.includes("quizizz") || u.includes("wayground")) return "Quizizz";
+      if (u.includes("kahoot")) return "Kahoot";
+      if (u.includes("wordwall")) return "Wordwall";
+      if (u.includes("blooket")) return "Blooket";
+      if (u.includes("docs.google.com/forms")) return "Google Form";
+      if (u.includes("drive.google.com")) return "Google Drive";
+      if (u.includes("youtube.com") || u.includes("youtu.be")) return "YouTube";
+      return "Liên kết";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    function showGlobalError(msg) {
+      const el = document.getElementById("errorAlert");
+      if (!msg) {
+        el.classList.remove("active");
+        el.textContent = "";
+      } else {
+        el.textContent = msg;
+        el.classList.add("active");
+      }
+    }
+
+    function friendlyError(err) {
+      const raw = (err && (err.message || err.error_description)) || String(err || "");
+      const lower = raw.toLowerCase();
+      if (lower.includes("invalid login credentials")) return "Email hoặc mật khẩu chưa đúng.";
+      if (lower.includes("row-level security") || lower.includes("permission denied")) {
+        return "Tài khoản này không có quyền Admin để chỉnh sửa dữ liệu.";
+      }
+      if (lower.includes("posts_url_check")) return "Đường dẫn phải bắt đầu bằng http:// hoặc https://";
+      if (lower.includes("relation \"public.posts\" does not exist")) {
+        return "Chưa tạo bảng posts trong Supabase. Hãy chạy file supabase_schema.sql trong SQL Editor.";
+      }
+      return raw || "Đã có lỗi xảy ra, vui lòng thử lại.";
+    }
+
+    function renderFilters() {
+      const container = document.getElementById("filterChips");
+      container.innerHTML = FILTER_OPTIONS.map(sub =>
+        `<button class="chip ${sub === activeSubject ? "active" : ""}" data-sub="${escapeHtml(sub)}">${escapeHtml(sub)}</button>`
+      ).join("");
+      container.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeSubject = btn.dataset.sub;
+          renderFilters();
+          renderPosts();
+        });
+      });
+    }
+
+    function renderPosts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = posts
+        .filter(p => activeSubject === "Tất cả" || p.subject === activeSubject)
+        .filter(p =>
+          (p.title || "").toLowerCase().includes(q) ||
+          (p.subject || "").toLowerCase().includes(q) ||
+          (p.description || "").toLowerCase().includes(q)
+        );
+
+      document.getElementById("postCountBadge").textContent = `${posts.length} bài đăng`;
+
+      const grid = document.getElementById("postsGrid");
+      if (!isConfigured) {
+        grid.innerHTML = `<div class="empty">Chưa kết nối Supabase. Sau khi cập nhật <code>config.js</code>, bài tập bạn đăng sẽ hiển thị tại đây cho mọi người.</div>`;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty">${posts.length === 0 ? "Chưa có bài tập nào được đăng." : "Không tìm thấy bài nào phù hợp."}</div>`;
+        return;
+      }
+
+      const isAdmin = Boolean(currentUser);
+
+      grid.innerHTML = filtered.map(p => {
+        const href = safeUrl(p.url);
+        const linkBtn = href
+          ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">Vào làm bài ↗</a>`
+          : `<button class="btn btn-outline btn-sm" disabled>Link không hợp lệ</button>`;
+
+        return `
+          <article class="card ${p.pinned ? "pinned" : ""}">
+            <div class="card-top">
+              <div class="badges">
+                ${p.pinned ? `<span class="badge badge-pin">📌 Đã ghim</span>` : ""}
+                <span class="badge">${escapeHtml(p.subject || "Khác")}</span>
+                <span class="badge badge-type">${escapeHtml(detectPlatform(p.url))}</span>
+              </div>
+              <span class="card-date">${escapeHtml(formatDate(p.created_at))}</span>
+            </div>
+            <h3 class="card-title">${escapeHtml(p.title)}</h3>
+            <p class="card-desc">${escapeHtml(p.description || "Bấm vào nút bên dưới để mở bài làm.")}</p>
+            <div class="card-footer">
+              ${linkBtn}
+              ${href ? `<button class="btn btn-outline btn-sm" data-copy="${escapeHtml(href)}">Sao chép link</button>` : ""}
+            </div>
+            ${isAdmin ? `
+              <div class="admin-card-actions">
+                <button class="btn btn-outline btn-sm" data-edit="${escapeHtml(p.id)}">✏️ Sửa</button>
+                <button class="btn btn-outline btn-sm" data-pin="${escapeHtml(p.id)}">${p.pinned ? "Bỏ ghim" : "📌 Ghim"}</button>
+                <button class="btn btn-danger btn-sm" data-delete="${escapeHtml(p.id)}">🗑️ Xóa</button>
+              </div>
+            ` : ""}
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copy);
+            showToast("Đã sao chép link!");
+          } catch {
+            showToast("Không sao chép tự động được, bạn hãy giữ link để copy.");
+          }
+        });
+      });
+
+      grid.querySelectorAll("[data-edit]").forEach(btn => {
+        btn.addEventListener("click", () => openEditModal(btn.dataset.edit));
+      });
+
+      grid.querySelectorAll("[data-pin]").forEach(btn => {
+        btn.addEventListener("click", () => togglePin(btn.dataset.pin));
+      });
+
+      grid.querySelectorAll("[data-delete]").forEach(btn => {
+        btn.addEventListener("click", () => deletePost(btn.dataset.delete));
+      });
+    }
+
+    function updateAdminUI() {
+      const toggleBtn = document.getElementById("adminToggleBtn");
+      const addBtn = document.getElementById("addPostBtn");
+      const adminBar = document.getElementById("adminBar");
+      const statusText = document.getElementById("adminStatusText");
+
+      if (currentUser) {
+        toggleBtn.textContent = "Đăng xuất Admin";
+        toggleBtn.className = "btn btn-outline btn-sm";
+        addBtn.style.display = "inline-flex";
+        statusText.textContent = `✅ Đang đăng nhập quyền Admin (${currentUser.email}).`;
+        adminBar.classList.add("active");
+      } else {
+        toggleBtn.textContent = "🔒 Đăng nhập Admin";
+        toggleBtn.className = "btn btn-admin btn-sm";
+        addBtn.style.display = "none";
+        adminBar.classList.remove("active");
+      }
+      renderPosts();
+    }
+
+    async function fetchPosts() {
+      if (!db) return;
+      showGlobalError("");
+      const { data, error } = await db
+        .from("posts")
+        .select("id, title, url, subject, description, pinned, created_at")
+        .order("pinned", { ascending: false })
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        showGlobalError("⚠️ Không tải được dữ liệu: " + friendlyError(error));
+        document.getElementById("postsGrid").innerHTML = `<div class="empty">Không thể tải bài tập lúc này.</div>`;
+        return;
+      }
+      posts = data || [];
+      renderPosts();
+    }
+
+    async function togglePin(id) {
+      const item = posts.find(x => String(x.id) === String(id));
+      if (!item || !db) return;
+      const { error } = await db
+        .from("posts")
+        .update({ pinned: !item.pinned })
+        .eq("id", id);
+
+      if (error) {
+        showToast(friendlyError(error));
+        return;
+      }
+      showToast(item.pinned ? "Đã bỏ ghim bài" : "Đã ghim bài lên đầu");
+      await fetchPosts();
+    }
+
+    async function deletePost(id) {
+      if (!db) return;
+      if (!confirm("Bạn có chắc muốn xóa bài này không?")) return;
+      const { error } = await db.from("posts").delete().eq("id", id);
+      if (error) {
+        showToast(friendlyError(error));
+        return;
+      }
+      showToast("Đã xóa bài đăng");
+      await fetchPosts();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function setFormError(id, msg) {
+      const el = document.getElementById(id);
+      if (!msg) {
+        el.style.display = "none";
+        el.textContent = "";
+      } else {
+        el.textContent = msg;
+        el.style.display = "block";
+      }
+    }
+
+    function openAddModal() {
+      document.getElementById("postModalTitle").textContent = "Đăng bài mới";
+      document.getElementById("savePostBtn").textContent = "Đăng bài";
+      document.getElementById("editId").value = "";
+      document.getElementById("postForm").reset();
+      setFormError("postError", "");
+      openModal("postModal");
+    }
+
+    function openEditModal(id) {
+      const item = posts.find(x => String(x.id) === String(id));
+      if (!item) return;
+      document.getElementById("postModalTitle").textContent = "Chỉnh sửa bài đăng";
+      document.getElementById("savePostBtn").textContent = "Lưu thay đổi";
+      document.getElementById("editId").value = item.id;
+      document.getElementById("postTitle").value = item.title || "";
+      document.getElementById("postUrl").value = item.url || "";
+      if (!SUBJECT_LIST.includes(item.subject)) {
+        const opt = document.createElement("option");
+        opt.value = item.subject || "Khác";
+        opt.textContent = item.subject || "Khác";
+        subjectSelect.appendChild(opt);
+      }
+      subjectSelect.value = item.subject || SUBJECT_LIST[0];
+      document.getElementById("postDesc").value = item.description || "";
+      document.getElementById("postPinned").checked = Boolean(item.pinned);
+      setFormError("postError", "");
+      openModal("postModal");
+    }
+
+    // Event bindings
+    document.getElementById("adminToggleBtn").addEventListener("click", async () => {
+      if (!isConfigured || !db) {
+        showToast("Hãy kết nối Supabase trong config.js trước!");
+        return;
+      }
+      if (currentUser) {
+        await db.auth.signOut();
+        currentUser = null;
+        updateAdminUI();
+        showToast("Đã thoát chế độ Admin");
+      } else {
+        setFormError("loginError", "");
+        document.getElementById("adminPassword").value = "";
+        openModal("loginModal");
+        setTimeout(() => document.getElementById("adminEmail").focus(), 100);
+      }
+    });
+
+    document.getElementById("addPostBtn").addEventListener("click", openAddModal);
+    document.getElementById("addPostBtnBar").addEventListener("click", openAddModal);
+    document.getElementById("searchInput").addEventListener("input", renderPosts);
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(bg => {
+      bg.addEventListener("click", (e) => { if (e.target === bg) closeModal(bg.id); });
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!db) return;
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      const submitBtn = document.getElementById("loginSubmitBtn");
+
+      setFormError("loginError", "");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Đang đăng nhập...";
+
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Đăng nhập";
+
+      if (error) {
+        setFormError("loginError", friendlyError(error));
+        return;
+      }
+
+      currentUser = data.user;
+      closeModal("loginModal");
+      updateAdminUI();
+      showToast("Đăng nhập Admin thành công!");
+    });
+
+    document.getElementById("postForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!db || !currentUser) return;
+
+      const editId = document.getElementById("editId").value;
+      const validUrl = safeUrl(document.getElementById("postUrl").value);
+      if (!validUrl) {
+        setFormError("postError", "Đường dẫn phải bắt đầu bằng https:// hoặc http://");
+        return;
+      }
+
+      const payload = {
+        title: document.getElementById("postTitle").value.trim(),
+        url: validUrl,
+        subject: document.getElementById("postSubject").value,
+        description: document.getElementById("postDesc").value.trim(),
+        pinned: document.getElementById("postPinned").checked
+      };
+
+      const saveBtn = document.getElementById("savePostBtn");
+      setFormError("postError", "");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Đang lưu...";
+
+      const result = editId
+        ? await db.from("posts").update(payload).eq("id", editId)
+        : await db.from("posts").insert([payload]);
+
+      saveBtn.disabled = false;
+      saveBtn.textContent = editId ? "Lưu thay đổi" : "Đăng bài";
+
+      if (result.error) {
+        setFormError("postError", friendlyError(result.error));
+        return;
+      }
+
+      closeModal("postModal");
+      showToast(editId ? "Đã cập nhật bài đăng!" : "Đã đăng bài mới!");
+      await fetchPosts();
+    });
+
+    async function init() {
+      renderFilters();
+      if (!isConfigured) {
+        document.getElementById("configAlert").classList.add("active");
+        posts = [
+          {
+            id: "preview-1",
+            title: "Quizizz: Ôn tập Toán - Hằng đẳng thức đáng nhớ",
+            url: "https://quizizz.com",
+            subject: "Toán",
+            description: "Bài mẫu xem trước — 20 câu trắc nghiệm ôn nhanh kiến thức trọng tâm.",
+            pinned: true,
+            created_at: new Date().toISOString()
+          },
+          {
+            id: "preview-2",
+            title: "Từ vựng Tiếng Anh Unit 4 - Luyện tập nhanh",
+            url: "https://quizizz.com",
+            subject: "Tiếng Anh",
+            description: "Bài mẫu xem trước — bấm vào nút bên dưới để mở Quizizz làm bài ngay.",
+            pinned: false,
+            created_at: new Date().toISOString()
+          }
+        ];
+        renderPosts();
+        return;
+      }
+
+      if (!window.supabase || typeof window.supabase.createClient !== "function") {
+        showGlobalError("⚠️ Không tải được thư viện Supabase JS. Vui lòng kiểm tra kết nối mạng.");
+        return;
+      }
+
+      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+      const { data: sessionData } = await db.auth.getSession();
+      currentUser = sessionData?.session?.user || null;
+
+      db.auth.onAuthStateChange((_event, session) => {
+        currentUser = session?.user || null;
+        updateAdminUI();
+      });
+
+      updateAdminUI();
+      await fetchPosts();
+    }
+
+    init();
+  </script>
+</body>
+</html>
